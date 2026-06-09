@@ -36,6 +36,13 @@ public class UserService {
                     "Mot de passe actuel incorrect");
         }
 
+        if (!request.getNewPassword()
+                .equals(request.getConfirmNewPassword())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Les nouveaux mots de passe ne correspondent pas");
+        }
+
         user.setPassword(passwordEncoder
                 .encode(request.getNewPassword()));
         userRepository.save(user);
